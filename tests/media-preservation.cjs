@@ -15,7 +15,17 @@ function css(overrides = {}) {
   try {
     const page = await browser.newPage();
     for (const mode of ['light', 'dark']) {
-      await page.setContent(`<style>${css({ 'ba-mode': mode })}</style>
+      await page.setContent(`<html dark><style>${css({ 'ba-mode': mode })}</style>
+        <ytd-masthead is-shorts-page><div id="background" style="opacity:0"></div></ytd-masthead>
+        <ytd-shorts>
+          <div id="cinematic-shorts-scrim"></div>
+          <div id="shorts-cinematic-container"><canvas></canvas></div>
+          <div id="shorts-player"><video></video></div>
+          <reel-action-bar-view-model>
+            <button class="ytSpecButtonShapeNextTonal"><svg></svg></button>
+            <span class="ytAttributedStringHost">Share</span>
+          </reel-action-bar-view-model>
+        </ytd-shorts>
         <div id="movie_player" class="html5-video-player">
           <video id="vid"></video>
           <div class="ytp-chrome-bottom">
@@ -25,6 +35,15 @@ function css(overrides = {}) {
         </div>
         <ytd-thumbnail><img id="thumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></ytd-thumbnail>`);
 
+      for (const id of ['cinematic-shorts-scrim', 'shorts-cinematic-container']) {
+        assert.equal(await page.locator('#' + id).evaluate(el => getComputedStyle(el).display), 'none');
+      }
+      assert.equal(await page.locator('#background').evaluate(el => getComputedStyle(el).opacity), '1');
+      assert(await page.locator('#shorts-player video').isVisible());
+      const ink = mode === 'dark' ? 'rgb(225, 237, 248)' : 'rgb(38, 62, 87)';
+      for (const selector of ['svg', 'span']) {
+        assert.equal(await page.locator('reel-action-bar-view-model ' + selector).evaluate(el => getComputedStyle(el).color), ink);
+      }
       assert.equal(await page.locator('#vid').evaluate(el => getComputedStyle(el).filter), 'none', `${mode}: video stays unfiltered`);
       assert.equal(await page.locator('#thumb').evaluate(el => getComputedStyle(el).filter), 'none', `${mode}: thumbnail stays unfiltered`);
       assert.equal(await page.locator('#time').evaluate(el => getComputedStyle(el).color), 'rgb(255, 255, 255)', `${mode}: player controls stay bright white over video`);

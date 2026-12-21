@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Blue Archive · Schale for YouTube
 @namespace    local.blueyt.schale
-@version      1.0.2
+@version      1.0.3
 @description  Blue Archive SCHALE light and Kivotos navy dark theme for YouTube with layered Shittim crystal surfaces (no photo wallpaper), Blueicons navigation glyphs, academy accents, MomoTalk live chat, and CSS action effects.
 @author       krisspy
 @preprocessor uso
@@ -987,6 +987,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   ytd-video-renderer #channel-name a,
   ytd-video-renderer yt-badge-supported-renderer .ytBadgeShapeText {
     color: var(--ba-muted) !important;
+  }
+
+  /* Shorts ambient lighting paints behind the action bar, outside the video. */
+  ytd-shorts :is(#shorts-cinematic-container, #cinematic-shorts-scrim) {
+    display: none !important;
+  }
+  ytd-masthead[is-shorts-page] #background {
+    opacity: 1 !important;
+  }
+  ytd-shorts :is(reel-action-bar-view-model, .navigation-button) button.ytSpecButtonShapeNextTonal {
+    color: var(--ba-ink) !important;
+    background-color: color-mix(in srgb, var(--ba-ink) 9%, transparent) !important;
+  }
+  ytd-shorts :is(reel-action-bar-view-model, .navigation-button) button.ytSpecButtonShapeNextTonal:hover {
+    background-color: var(--ba-accent-soft) !important;
   }
 
   /* Optional Shorts shelf toggle */
