@@ -40,6 +40,15 @@ function contrast(a, b) {
               <h3 class="shortsLockupViewModelHostOutsideMetadataTitle"><a class="shortsLockupViewModelHostOutsideMetadataEndpoint" style="color:${nativeDark ? '#f1f1f1' : '#0f0f0f'}"><span id="short-title">Short</span></a></h3>
               <div class="shortsLockupViewModelHostOutsideMetadataSubhead" style="color:${nativeDark ? '#aaa' : '#606060'}"><span id="short-views">12K views</span></div>
             </div>
+            <ytd-browse page-subtype="WEB_PAGE_TYPE_SETTINGS">
+              <div class="ytdPageIntroductionRendererTitle"><span id="intro" class="ytAttributedStringHost" style="font-family:serif">Account</span></div>
+              <div id="setting" style="color:var(--tffc2fd3a644f6275)">Playback</div>
+              <div class="ytSponsorshipsDestinationHubHeaderViewModelTitle"><span id="hub" class="ytAttributedStringHost">Memberships</span></div>
+              <div class="ytLockupMetadataViewModelOverlay" style="background:#333">
+                <a class="ytLockupMetadataViewModelTitle" id="creator">Channel</a>
+                <span class="ytContentMetadataViewModelMetadataText" id="price">SGD 1</span>
+              </div>
+            </ytd-browse>
             <ytd-shorts>
               <div class="navigation-container" style="background:black"></div>
               <ytd-engagement-panel-section-list-renderer target-id="engagement-panel-comments-section">
@@ -76,6 +85,15 @@ function contrast(a, b) {
           const expectedInk = dark ? 'rgb(225, 237, 248)' : 'rgb(38, 62, 87)';
           const expectedAccent = dark ? 'rgb(103, 213, 244)' : 'rgb(0, 127, 168)';
 
+          assert.equal(await get('logo', 'backgroundPositionY'), '1px');
+          for (const id of ['intro', 'hub']) {
+            assert.match(await get(id, 'fontFamily'), /Exo 2/);
+            assert.equal(await get(id, 'color'), expectedInk);
+          }
+          assert.equal(await get('setting', 'color'), expectedInk);
+          for (const id of ['creator', 'price']) {
+            assert(contrast(await get(id, 'color'), 'rgb(51, 51, 51)') >= 4.5, id + ' readable on thumbnail');
+          }
           assert.equal(await get('title-text', 'color'), expectedInk);
           assert.equal(await get('name', 'color'), expectedPaper);
           assert.equal(await get('content', 'backgroundColor'), expectedPaper);

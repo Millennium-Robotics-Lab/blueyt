@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Blue Archive · Schale for YouTube
 @namespace    local.blueyt.schale
-@version      1.0.4
+@version      1.0.5
 @description  Blue Archive SCHALE light and Kivotos navy dark theme for YouTube with layered Shittim crystal surfaces (no photo wallpaper), Blueicons navigation glyphs, academy accents, MomoTalk live chat, and CSS action effects.
 @author       krisspy
 @preprocessor uso
@@ -494,7 +494,7 @@
     width: 134px !important;
     height: 56px !important;
     padding: 0 !important;
-    background: url("__WORDMARK_DATA_URI__") center 4px / 112px auto no-repeat !important;
+    background: url("__WORDMARK_DATA_URI__") center 1px / 112px auto no-repeat !important;
   }
   ytd-topbar-logo-renderer a#logo > *,
   ytd-topbar-logo-renderer #country-code,
@@ -770,6 +770,37 @@
   }
   ytd-shorts :is(reel-action-bar-view-model, .navigation-button) button.ytSpecButtonShapeNextTonal:hover {
     background-color: var(--ba-accent-soft) !important;
+  }
+
+  /* Native desktop page colors. Keep video chrome and immersive headers separate. */
+  :is(ytd-browse:not([page-subtype="playlist"]), ytd-search, ytd-settings-sidebar-renderer, ytd-guide-renderer,
+      ytd-watch-metadata, ytd-comments, ytd-watch-flexy #secondary,
+      ytd-multi-page-menu-renderer, ytd-menu-popup-renderer, ytd-notification-renderer) {
+    --tffc2fd3a644f6275: var(--ba-ink);
+    --t4a6da19e16bf221a: var(--ba-muted);
+    --t6216186c28b3834b: var(--ba-paper);
+    --td8562cdc203bc683: var(--ba-line);
+    --t2d807bb79e75606d: var(--ba-accent);
+    --t3e41d7b17b187f69: var(--ba-paper);
+    --t518e925f61bdcb91: var(--ba-paper);
+  }
+  .ytLockupMetadataViewModelOverlay .ytLockupMetadataViewModelTitle {
+    color: white !important;
+  }
+  .ytLockupMetadataViewModelOverlay .ytContentMetadataViewModelMetadataText {
+    color: #eee !important;
+  }
+  ytd-browse[page-subtype="WEB_PAGE_TYPE_SETTINGS"] .ytBasicContentViewModelParagraphText .ytAttributedStringLinkInheritColor,
+  :is(ytd-watch-metadata, ytd-browse, ytd-search, ytd-watch-flexy #secondary) .ytBadgeShapeDefault .ytBadgeShapeText {
+    color: var(--ba-muted) !important;
+  }
+  :is(ytd-watch-metadata h1, ytd-comments-header-renderer #count, .ytShelfHeaderLayoutTitle,
+      .lpHeaderSectionViewModelLpHeaderTitle, .ytdPageIntroductionRendererTitle, .ytSponsorshipsDestinationHubHeaderViewModelTitle, ytd-settings-sidebar-renderer #title) {
+    &, & :is(.ytAttributedStringHost, yt-formatted-string, .count-text) {
+      font-family: var(--ba-display) !important;
+      font-weight: 700 !important;
+      color: var(--ba-ink) !important;
+    }
   }
 
   /* Optional Shorts shelf toggle */

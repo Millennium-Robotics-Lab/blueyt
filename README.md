@@ -1,6 +1,6 @@
 # Blue Archive · Schale for YouTube (`blueyt`)
 
-Version 1.0.4. An unofficial Stylus UserCSS theme for `youtube.com`, built following the architecture of BlueX and designed around Blue Archive's SCHALE / Shittim Chest visual language.
+Version 1.0.5. An unofficial Stylus UserCSS theme for `youtube.com`, built following the architecture of BlueX and designed around Blue Archive's SCHALE / Shittim Chest visual language.
 
 Instead of a photo wallpaper (which fragments behind YouTube's dense video grids) or flat pure white/black, `blueyt` uses **layered Kivotos atmospheric gradients and procedural Shittim crystal facets** with frosted glass chrome, Blueicons navigation glyphs, academy accent presets, MomoTalk live chat styling, CSS action effects, and an optional Blue Archive UI SFX companion userscript.
 
@@ -17,14 +17,14 @@ Photo, thumbnail, avatar, and video player content are never filtered or inverte
 Install [Stylus](https://github.com/openstyles/stylus) in Chrome/Chromium.
 Use the built **`blue-archive-youtube.user.css`**, not `theme.source.css`.
 
-1. Open [blue-archive-youtube.user.css](https://raw.githubusercontent.com/kriss-spy/blueyt/main/blue-archive-youtube.user.css) in Stylus (or drag the downloaded file onto Stylus's Manage page).
+1. Open [blue-archive-youtube.user.css](https://raw.githubusercontent.com/Millennium-Robotics-Lab/blueyt/main/blue-archive-youtube.user.css) in Stylus (or drag the downloaded file onto Stylus's Manage page).
 2. Review the name, version, and YouTube domain scope (`youtube.com`, `www.youtube.com`, `m.youtube.com`).
 3. Click **Install style**.
 4. Open **Stylus → Manage → Blue Archive · Schale for YouTube → Configure** to customize appearance, surface texture, academy accent, progress bar, and live chat style.
 
 ### 2. Optional: Install Blue Archive UI SFX userscript
 
-Install Tampermonkey or Violentmonkey and install [blueyt-sfx.user.js](https://raw.githubusercontent.com/kriss-spy/blueyt/main/blueyt-sfx.user.js). It includes official Blue Archive UI clips.
+Install Tampermonkey or Violentmonkey and install [blueyt-sfx.user.js](https://raw.githubusercontent.com/Millennium-Robotics-Lab/blueyt/main/blueyt-sfx.user.js). It includes official Blue Archive UI clips.
 
 - Navigation / chip / tab clicks: `UI_Button_Touch`
 - Like button press: `SFX_Emoticon_Motion_Heart`
