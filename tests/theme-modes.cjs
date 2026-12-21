@@ -36,6 +36,10 @@ function contrast(a, b) {
               <yt-tab-group-shape><yt-tab-shape aria-selected="true"><div class="ytTabShapeTab" id="selected-tab">Videos</div></yt-tab-shape>
                 <div class="tabGroupShapeSlider" id="slider"></div></yt-tab-group-shape>
             </yt-page-header-renderer></ytd-browse>
+            <div class="shortsLockupViewModelHostOutsideMetadata" style="color:${nativeDark ? '#f1f1f1' : '#0f0f0f'}">
+              <h3 class="shortsLockupViewModelHostOutsideMetadataTitle"><a class="shortsLockupViewModelHostOutsideMetadataEndpoint" style="color:${nativeDark ? '#f1f1f1' : '#0f0f0f'}"><span id="short-title">Short</span></a></h3>
+              <div class="shortsLockupViewModelHostOutsideMetadataSubhead" style="color:${nativeDark ? '#aaa' : '#606060'}"><span id="short-views">12K views</span></div>
+            </div>
             <div id="sys-panel" style="background:var(--yt-sys-color-baseline--raised-background);color:var(--yt-sys-color-baseline--text-primary)">Panel</div>
             <div id="spec-panel" style="background:var(--yt-spec-raised-background);color:var(--yt-spec-text-primary)">Spec</div>
             <div id="cta" style="color:var(--yt-sys-color-baseline--call-to-action)">CTA</div>
@@ -56,6 +60,8 @@ function contrast(a, b) {
           const expectedInk = dark ? 'rgb(225, 237, 248)' : 'rgb(38, 62, 87)';
           const expectedAccent = dark ? 'rgb(103, 213, 244)' : 'rgb(0, 127, 168)';
 
+          assert.equal(await get('short-title', 'color'), expectedInk);
+          assert.equal(await get('short-views', 'color'), dark ? 'rgb(154, 176, 197)' : 'rgb(81, 107, 128)');
           assert.equal(await get('rim', 'display'), 'none');
           assert.equal(await get('selected-tab', 'color'), expectedAccent);
           assert.equal(await get('slider', 'backgroundColor'), expectedAccent);

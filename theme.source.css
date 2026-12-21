@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Blue Archive · Schale for YouTube
 @namespace    local.blueyt.schale
-@version      1.0.1
+@version      1.0.2
 @description  Blue Archive SCHALE light and Kivotos navy dark theme for YouTube with layered Shittim crystal surfaces (no photo wallpaper), Blueicons navigation glyphs, academy accents, MomoTalk live chat, and CSS action effects.
 @author       krisspy
 @preprocessor uso
@@ -742,12 +742,15 @@
     }
   }
   #video-title,
+  .shortsLockupViewModelHostOutsideMetadataTitle,
+  .shortsLockupViewModelHostOutsideMetadataEndpoint,
   .yt-lockup-metadata-view-model__title,
   .ytLockupMetadataViewModelTitle {
     color: var(--ba-ink) !important;
   }
   ytd-channel-name,
   #metadata-line,
+  .shortsLockupViewModelHostOutsideMetadataSubhead,
   :is(.yt-content-metadata-view-model__metadata-text, .ytContentMetadataViewModelMetadataText):not(:where(yt-page-header-renderer *, ytd-playlist-header-renderer *)),
   ytd-video-renderer #channel-name a,
   ytd-video-renderer yt-badge-supported-renderer .ytBadgeShapeText {

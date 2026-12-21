@@ -1,7 +1,7 @@
 {
   "name": "blueyt-stylus-theme",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "scripts": {
     "build": "node scripts/build.mjs && node scripts/specimen.mjs && node scripts/like-specimen.mjs",
     "test": "node tests/theme-modes.cjs && node tests/surface-patterns.cjs && node tests/control-icons.cjs && node tests/like-animation.cjs && node tests/media-preservation.cjs && node tests/live-chat.cjs && node tests/sfx-userscript.cjs",
