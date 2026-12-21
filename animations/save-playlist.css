@@ -38,8 +38,8 @@ ytd-watch-metadata #actions button:is([aria-label^="Save" i], :has(path[d^="M19 
     opacity 750ms linear(0, 1 16%, 1 68%, 0 100%) !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  @container not style(--ba-motion: always) {
+@container not style(--ba-motion: always) {
+  @media (prefers-reduced-motion: reduce) {
     ytd-watch-metadata #actions button:is([aria-label^="Save" i], :has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]))::after,
     ytd-watch-metadata #actions button:is([aria-label^="Save" i], :has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"])):is([aria-pressed="true"], :active)::after {
       content: none;

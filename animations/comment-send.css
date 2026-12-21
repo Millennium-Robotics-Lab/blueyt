@@ -44,8 +44,8 @@
     transition: none !important;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    @container not style(--ba-motion: always) {
+  @container not style(--ba-motion: always) {
+    @media (prefers-reduced-motion: reduce) {
       body::after {
         transform: none;
         background-image: none;

@@ -1113,8 +1113,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   ytd-commentbox #submit-button button:not(:disabled):active {
     transform: scale(0.97) !important;
   }
-  @media (prefers-reduced-motion: reduce) {
-    @container not style(--ba-motion: always) {
+  /* Keep the container outside the media query: Stylus 2.4.18 otherwise
+     leaves subsequent rules inside the reduced-motion media query. */
+  @container not style(--ba-motion: always) {
+    @media (prefers-reduced-motion: reduce) {
       ytd-guide-entry-renderer #endpoint.yt-simple-endpoint:active,
       ytd-mini-guide-entry-renderer #endpoint.yt-simple-endpoint:active,
       yt-chip-cloud-chip-renderer chip-shape button:active,
@@ -2177,8 +2179,8 @@ yt-live-chat-message-input-renderer {
     transition: none !important;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    @container not style(--ba-motion: always) {
+  @container not style(--ba-motion: always) {
+    @media (prefers-reduced-motion: reduce) {
       body::after {
         transform: none;
         background-image: none;
@@ -2298,8 +2300,8 @@ ytd-reel-player-overlay-renderer like-button-view-model button[aria-pressed="tru
   opacity: 0 !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  @container not style(--ba-motion: always) {
+@container not style(--ba-motion: always) {
+  @media (prefers-reduced-motion: reduce) {
     ytd-watch-metadata like-button-view-model button::before,
     ytd-watch-metadata like-button-view-model button[aria-pressed="true"]::before,
     ytd-watch-metadata like-button-view-model button::after,
@@ -2360,8 +2362,8 @@ ytd-watch-metadata #actions button:is([aria-label^="Save" i], :has(path[d^="M19 
     opacity 750ms linear(0, 1 16%, 1 68%, 0 100%) !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  @container not style(--ba-motion: always) {
+@container not style(--ba-motion: always) {
+  @media (prefers-reduced-motion: reduce) {
     ytd-watch-metadata #actions button:is([aria-label^="Save" i], :has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]))::after,
     ytd-watch-metadata #actions button:is([aria-label^="Save" i], :has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"])):is([aria-pressed="true"], :active)::after {
       content: none;

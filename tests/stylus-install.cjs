@@ -20,9 +20,7 @@ const extension = candidates.find(dir => fs.existsSync(path.join(dir, 'manifest.
 assert(extension, 'Stylus 2.4.18 not found. Run `node scripts/fetch-stylus.mjs` or set BLUEYT_STYLUS_PATH.');
 assert.equal(JSON.parse(fs.readFileSync(path.join(extension, 'manifest.json'), 'utf8')).version, '2.4.18');
 
-const version = require('../package.json').version;
-const packaged = path.join(root, `release/blueyt-${version}-review/blue-archive-youtube.user.css`);
-const sourcePath = fs.existsSync(packaged) ? packaged : path.join(root, 'blue-archive-youtube.user.css');
+const sourcePath = process.env.BLUEYT_USERCSS_PATH || path.join(root, 'blue-archive-youtube.user.css');
 const source = fs.readFileSync(sourcePath, 'utf8');
 
 (async () => {
@@ -59,6 +57,11 @@ const source = fs.readFileSync(sourcePath, 'utf8');
               <chip-shape><button class="ytChipShapeChip">Videos</button></chip-shape>
               <h3 id="video-title" style="font-family:serif">Video title</h3>
             </ytd-browse>
+            <ytd-guide-renderer>
+              <ytd-guide-entry-renderer><a id="home" href="/"><svg width="24" height="24"><path d="M0 0h24v24z"/></svg></a></ytd-guide-entry-renderer>
+              <ytd-guide-entry-renderer><a id="music" title="Music"><svg width="24" height="24"><path d="M0 0h24v24z"/></svg></a></ytd-guide-entry-renderer>
+            </ytd-guide-renderer>
+            <ytd-watch-metadata><like-button-view-model><button id="like" aria-pressed="true">Like</button></like-button-view-model></ytd-watch-metadata>
             <div id="panel" style="background:var(--yt-sys-color-baseline--raised-background);color:var(--yt-sys-color-baseline--text-primary)">Fictional YouTube fixture</div>
           </ytd-app></body></html>`,
         });
@@ -79,6 +82,24 @@ const source = fs.readFileSync(sourcePath, 'utf8');
     const page = await context.newPage();
     await page.goto('https://www.youtube.com/blueyt-ci-fixture');
     await page.waitForFunction(() => getComputedStyle(document.querySelector('#panel')).color === 'rgb(38, 62, 87)', { timeout: 15000 });
+    async function assertIcons() {
+      for (const reducedMotion of ['no-preference', 'reduce']) {
+        await page.emulateMedia({ reducedMotion });
+        const duration = await page.locator('#like').evaluate(el => getComputedStyle(el, '::before').transitionDuration);
+        assert.equal(duration === '0s', reducedMotion === 'reduce', `Installed Like effect respects motion preference (${reducedMotion})`);
+        for (const control of ['home', 'music']) {
+          const paint = await page.locator(`#${control} svg`).evaluate(el => ({
+            background: getComputedStyle(el).backgroundImage,
+            mask: getComputedStyle(el).maskImage,
+            opacity: getComputedStyle(el.firstElementChild).opacity,
+          }));
+          assert.match(control === 'home' ? paint.background : paint.mask, /data:image\/webp;base64,/, `${control} icon survives Stylus compilation (${reducedMotion})`);
+          assert.equal(paint.opacity, '0', `${control} hides native artwork (${reducedMotion})`);
+        }
+      }
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+    }
+    await assertIcons();
     const headings = await page.locator('h1 span, h2 #title').evaluateAll(async nodes =>
       Promise.all(nodes.map(async node => {
         const style = getComputedStyle(node);
@@ -99,6 +120,7 @@ const source = fs.readFileSync(sourcePath, 'utf8');
 
     await page.reload();
     await page.waitForFunction(() => getComputedStyle(document.querySelector('#panel')).color === 'rgb(38, 62, 87)', { timeout: 15000 });
+    await assertIcons();
 
     // 3. Open Stylus Manage -> Configure and switch Appearance (Dark) + Surface texture (grid, then wash) LIVE!
     const manage = await context.newPage();
@@ -123,6 +145,8 @@ const source = fs.readFileSync(sourcePath, 'utf8');
       return ink === 'rgb(225, 237, 248)' && bg.includes('linear-gradient');
     }, { timeout: 15000 });
 
+    await assertIcons();
+
     // Switch texture to Luminous sky wash through real Stylus UI
     await selects.nth(1).selectOption('wash');
     if (await saveBtn.count() && !(await saveBtn.isDisabled())) {
@@ -133,7 +157,12 @@ const source = fs.readFileSync(sourcePath, 'utf8');
       return bg.includes('radial-gradient') && !bg.includes('data:image/svg+xml');
     }, { timeout: 15000 });
 
-    console.log('PASS: real Stylus 2.4.18 installation, reload persistence, and live Configure switching (Light crystal -> Dark grid -> Dark wash) verified.');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await configDialog.locator('select:has(option[value="always"])').selectOption('always');
+    if (await saveBtn.count() && !(await saveBtn.isDisabled())) await saveBtn.click();
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('#like'), '::before').transitionDuration !== '0s');
+
+    console.log('PASS: real Stylus 2.4.18 installation, icons in both motion modes, motion override, reload persistence, and live Configure switching verified.');
   } finally {
     if (context) await context.close();
     fs.rmSync(profile, { recursive: true, force: true });

@@ -893,8 +893,10 @@
   ytd-commentbox #submit-button button:not(:disabled):active {
     transform: scale(0.97) !important;
   }
-  @media (prefers-reduced-motion: reduce) {
-    @container not style(--ba-motion: always) {
+  /* Keep the container outside the media query: Stylus 2.4.18 otherwise
+     leaves subsequent rules inside the reduced-motion media query. */
+  @container not style(--ba-motion: always) {
+    @media (prefers-reduced-motion: reduce) {
       ytd-guide-entry-renderer #endpoint.yt-simple-endpoint:active,
       ytd-mini-guide-entry-renderer #endpoint.yt-simple-endpoint:active,
       yt-chip-cloud-chip-renderer chip-shape button:active,
