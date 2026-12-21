@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Blue Archive · Schale for YouTube
 @namespace    local.blueyt.schale
-@version      1.0.3
+@version      1.0.4
 @description  Blue Archive SCHALE light and Kivotos navy dark theme for YouTube with layered Shittim crystal surfaces (no photo wallpaper), Blueicons navigation glyphs, academy accents, MomoTalk live chat, and CSS action effects.
 @author       krisspy
 @preprocessor uso
@@ -941,6 +941,44 @@
     padding: 16px 20px !important;
     margin-top: 16px !important;
     box-shadow: var(--ba-shadow-card) !important;
+  }
+  /* Shorts lays out its own fixed-height comments panel and composer. */
+  ytd-shorts .navigation-container {
+    background: transparent !important;
+  }
+  ytd-shorts ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] {
+    background: var(--ba-paper) !important;
+    border-color: var(--ba-line) !important;
+    /* YouTube's current primary, secondary, inverse and divider tokens. */
+    --tffc2fd3a644f6275: var(--ba-ink);
+    --t4a6da19e16bf221a: var(--ba-muted);
+    --t6216186c28b3834b: var(--ba-paper);
+    --td8562cdc203bc683: var(--ba-line);
+  }
+  ytd-shorts ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] > #content {
+    background: var(--ba-paper) !important;
+  }
+  ytd-shorts ytd-engagement-panel-title-header-renderer :is(#title-text, #label-icon, button) {
+    color: var(--ba-ink) !important;
+  }
+  ytd-shorts ytd-engagement-panel-title-header-renderer #contextual-info,
+  ytd-comments :is(.translate-button, .ytwPinnedCommentBadgeRendererHost) {
+    color: var(--ba-muted) !important;
+  }
+  ytd-comments ytd-author-comment-badge-renderer[creator] {
+    --ytd-author-comment-badge-name-color: var(--ba-paper) !important;
+    --ytd-author-comment-badge-background-color: var(--ba-ink) !important;
+  }
+  ytd-comments ytd-author-comment-badge-renderer[creator] :is(#name, #icon, #text, span) {
+    color: var(--ba-paper) !important;
+  }
+  ytd-shorts ytd-comments {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
   ytd-comments-header-renderer #count {
     border-left: 3px solid var(--ba-accent) !important;

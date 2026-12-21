@@ -40,6 +40,22 @@ function contrast(a, b) {
               <h3 class="shortsLockupViewModelHostOutsideMetadataTitle"><a class="shortsLockupViewModelHostOutsideMetadataEndpoint" style="color:${nativeDark ? '#f1f1f1' : '#0f0f0f'}"><span id="short-title">Short</span></a></h3>
               <div class="shortsLockupViewModelHostOutsideMetadataSubhead" style="color:${nativeDark ? '#aaa' : '#606060'}"><span id="short-views">12K views</span></div>
             </div>
+            <ytd-shorts>
+              <div class="navigation-container" style="background:black"></div>
+              <ytd-engagement-panel-section-list-renderer target-id="engagement-panel-comments-section">
+                <ytd-engagement-panel-title-header-renderer>
+                  <span id="title-text">Comments</span><span id="contextual-info">23</span>
+                </ytd-engagement-panel-title-header-renderer>
+                <div id="content" style="background:black;height:300px">
+                  <ytd-comments style="display:flex;height:100%;align-items:end">
+                    <span class="ytwPinnedCommentBadgeRendererHost" id="pin">Pinned</span>
+                    <ytd-author-comment-badge-renderer creator style="background:var(--ytd-author-comment-badge-background-color)"><span id="name">Creator</span></ytd-author-comment-badge-renderer>
+                    <span class="translate-button" id="translate">Translate</span>
+                    <input id="composer">
+                  </ytd-comments>
+                </div>
+              </ytd-engagement-panel-section-list-renderer>
+            </ytd-shorts>
             <div id="sys-panel" style="background:var(--yt-sys-color-baseline--raised-background);color:var(--yt-sys-color-baseline--text-primary)">Panel</div>
             <div id="spec-panel" style="background:var(--yt-spec-raised-background);color:var(--yt-spec-text-primary)">Spec</div>
             <div id="cta" style="color:var(--yt-sys-color-baseline--call-to-action)">CTA</div>
@@ -60,6 +76,16 @@ function contrast(a, b) {
           const expectedInk = dark ? 'rgb(225, 237, 248)' : 'rgb(38, 62, 87)';
           const expectedAccent = dark ? 'rgb(103, 213, 244)' : 'rgb(0, 127, 168)';
 
+          assert.equal(await get('title-text', 'color'), expectedInk);
+          assert.equal(await get('name', 'color'), expectedPaper);
+          assert.equal(await get('content', 'backgroundColor'), expectedPaper);
+          for (const id of ['contextual-info', 'pin', 'translate']) {
+            assert.equal(await get(id, 'color'), dark ? 'rgb(154, 176, 197)' : 'rgb(81, 107, 128)');
+          }
+          assert.equal(await page.locator('.navigation-container').evaluate(el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)');
+          assert(await page.locator('#composer').evaluate(el =>
+            el.getBoundingClientRect().bottom <= el.closest('#content').getBoundingClientRect().bottom
+          ), 'Shorts composer fits inside the panel');
           assert.equal(await get('short-title', 'color'), expectedInk);
           assert.equal(await get('short-views', 'color'), dark ? 'rgb(154, 176, 197)' : 'rgb(81, 107, 128)');
           assert.equal(await get('rim', 'display'), 'none');

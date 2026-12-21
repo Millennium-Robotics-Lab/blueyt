@@ -1,6 +1,6 @@
 # Blue Archive · Schale for YouTube (`blueyt`)
 
-Version 1.0.3. An unofficial Stylus UserCSS theme for `youtube.com`, built following the architecture of BlueX and designed around Blue Archive's SCHALE / Shittim Chest visual language.
+Version 1.0.4. An unofficial Stylus UserCSS theme for `youtube.com`, built following the architecture of BlueX and designed around Blue Archive's SCHALE / Shittim Chest visual language.
 
 Instead of a photo wallpaper (which fragments behind YouTube's dense video grids) or flat pure white/black, `blueyt` uses **layered Kivotos atmospheric gradients and procedural Shittim crystal facets** with frosted glass chrome, Blueicons navigation glyphs, academy accent presets, MomoTalk live chat styling, CSS action effects, and an optional Blue Archive UI SFX companion userscript.
 
