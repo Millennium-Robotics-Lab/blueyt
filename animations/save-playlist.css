@@ -1,0 +1,49 @@
+/* ba-save: Blue Archive Recruitment Dossier confirmation echo on Watch Save buttons.
+   Uses direct composite-only translate/scale/opacity transitions (no inherited CSS
+   variable timers) and starts from scale(0.92) for crisp physical pop-in. */
+ytd-watch-metadata #actions button:is([aria-label^="Save" i], :has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"])) {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+ytd-watch-metadata #actions button:is([aria-label^="Save" i], :has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]))::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  width: 60px;
+  height: 70px;
+  z-index: 5;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2092%20108%22%3E%3Cg%20fill%3D%22%2355d9ef%22%3E%3Cpath%20d%3D%22m10%2019%207%2011H3z%22%2F%3E%3Cpath%20d%3D%22m79%2034%206%2010H73z%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%23f8fdff%22%20stroke%3D%22%237acde6%22%20stroke-width%3D%221.4%22%20d%3D%22M24%2021h44v61H24z%22%2F%3E%3Cpath%20fill%3D%22%2304badc%22%20d%3D%22M24%2021h44v8H24z%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%236fd8e8%22%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2246%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2246%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%2339c2db%22%20d%3D%22m46%2040%202%204%204%202-4%202-2%204-2-4-4-2%204-2z%22%2F%3E%3Cpath%20stroke%3D%22%23b8d9e6%22%20stroke-width%3D%221.4%22%20d%3D%22M30%2063h22m-22%205h32%22%2F%3E%3C%2Fsvg%3E");
+  translate: -50% calc(-50% + 4px);
+  scale: 0.92;
+  opacity: 0;
+  transition:
+    translate 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    scale 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 150ms ease-out !important;
+}
+
+ytd-watch-metadata #actions button:is([aria-label^="Save" i], :has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"])):is([aria-pressed="true"], :active)::after {
+  translate: -50% calc(-50% - 34px);
+  scale: 1;
+  opacity: 0;
+  transition:
+    translate 750ms cubic-bezier(0.23, 1, 0.32, 1),
+    scale 750ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 750ms linear(0, 1 16%, 1 68%, 0 100%) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @container not style(--ba-motion: always) {
+    ytd-watch-metadata #actions button:is([aria-label^="Save" i], :has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]))::after,
+    ytd-watch-metadata #actions button:is([aria-label^="Save" i], :has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"])):is([aria-pressed="true"], :active)::after {
+      content: none;
+      transition: none !important;
+    }
+  }
+}

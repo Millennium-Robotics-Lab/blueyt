@@ -1,0 +1,10 @@
+.cache/
+node_modules/
+release/
+verification/
+*.log
+
+# Generated promo exports
+promo/*.zip
+promo/*.mp4
+promo/header-check.png

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="208" viewBox="0 0 240 208">
+  <g stroke="#7fd6f5" stroke-opacity=".22" stroke-width=".75" stroke-linejoin="round">
+    <!-- Row 0 top half (y: 0 -> 52) -->
+    <polygon points="0,0 60,0 30,52" fill="#ffffff" fill-opacity=".42"/>
+    <polygon points="60,0 120,0 90,52" fill="#8ee1ff" fill-opacity=".18"/>
+    <polygon points="120,0 180,0 150,52" fill="#d9f4ff" fill-opacity=".30"/>
+    <polygon points="180,0 240,0 210,52" fill="#ffffff" fill-opacity=".22"/>
+    <polygon points="0,0 30,52 -30,52" fill="#a8e8ff" fill-opacity=".16"/>
+    <polygon points="240,0 270,52 210,52" fill="#a8e8ff" fill-opacity=".16"/>
+    <polygon points="60,0 90,52 30,52" fill="#bfefff" fill-opacity=".24"/>
+    <polygon points="120,0 150,52 90,52" fill="#ffffff" fill-opacity=".36"/>
+    <polygon points="180,0 210,52 150,52" fill="#7bd8f8" fill-opacity=".14"/>
+    <!-- Row 0 bottom half (y: 52 -> 104) -->
+    <polygon points="30,52 90,52 60,104" fill="#ffffff" fill-opacity=".34"/>
+    <polygon points="90,52 150,52 120,104" fill="#9de5ff" fill-opacity=".20"/>
+    <polygon points="150,52 210,52 180,104" fill="#ffffff" fill-opacity=".44"/>
+    <polygon points="-30,52 30,52 0,104" fill="#c9f1ff" fill-opacity=".22"/>
+    <polygon points="210,52 270,52 240,104" fill="#c9f1ff" fill-opacity=".22"/>
+    <polygon points="30,52 60,104 0,104" fill="#7cd9f9" fill-opacity=".15"/>
+    <polygon points="90,52 120,104 60,104" fill="#d8f5ff" fill-opacity=".28"/>
+    <polygon points="150,52 180,104 120,104" fill="#ffffff" fill-opacity=".25"/>
+    <polygon points="210,52 240,104 180,104" fill="#8ce0ff" fill-opacity=".19"/>
+    <!-- Row 1 top half (y: 104 -> 156) -->
+    <polygon points="0,104 60,104 30,156" fill="#a5e7ff" fill-opacity=".20"/>
+    <polygon points="60,104 120,104 90,156" fill="#ffffff" fill-opacity=".40"/>
+    <polygon points="120,104 180,104 150,156" fill="#84ddfc" fill-opacity=".15"/>
+    <polygon points="180,104 240,104 210,156" fill="#d9f5ff" fill-opacity=".32"/>
+    <polygon points="0,104 30,156 -30,156" fill="#ffffff" fill-opacity=".30"/>
+    <polygon points="240,104 270,156 210,156" fill="#ffffff" fill-opacity=".30"/>
+    <polygon points="60,104 90,156 30,156" fill="#c7f1ff" fill-opacity=".22"/>
+    <polygon points="120,104 150,156 90,156" fill="#9de5ff" fill-opacity=".18"/>
+    <polygon points="180,104 210,156 150,156" fill="#ffffff" fill-opacity=".38"/>
+    <!-- Row 1 bottom half (y: 156 -> 208) -->
+    <polygon points="30,156 90,156 60,208" fill="#89dfff" fill-opacity=".17"/>
+    <polygon points="90,156 150,156 120,208" fill="#ffffff" fill-opacity=".42"/>
+    <polygon points="150,156 210,156 180,208" fill="#b4ecff" fill-opacity=".23"/>
+    <polygon points="-30,156 30,156 0,208" fill="#e1f7ff" fill-opacity=".28"/>
+    <polygon points="210,156 270,156 240,208" fill="#e1f7ff" fill-opacity=".28"/>
+    <polygon points="30,156 60,208 0,208" fill="#ffffff" fill-opacity=".34"/>
+    <polygon points="90,156 120,208 60,208" fill="#77d6f7" fill-opacity=".14"/>
+    <polygon points="150,156 180,208 120,208" fill="#d0f3ff" fill-opacity=".26"/>
+    <polygon points="210,156 240,208 180,208" fill="#ffffff" fill-opacity=".20"/>
+  </g>
+</svg>

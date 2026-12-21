@@ -1,0 +1,91 @@
+/* Blue Archive MomoTalk / SCHALE Live Chat styling (applies inside YouTube's
+   same-origin /live_chat iframe automatically via Stylus domain matching). */
+yt-live-chat-app,
+yt-live-chat-renderer {
+  --yt-live-chat-background-color: var(--ba-surface) !important;
+  --yt-live-chat-action-panel-background-color: var(--ba-paper) !important;
+  --yt-live-chat-action-panel-background-color-transparent: var(--ba-glass-strong) !important;
+  --yt-live-chat-header-background-color: var(--ba-momo-header) !important;
+  --yt-live-chat-header-bottom-border: 1px solid var(--ba-momo-line) !important;
+  --yt-live-chat-header-button-color: #ffffff !important;
+  --yt-live-chat-primary-text-color: var(--ba-ink) !important;
+  --yt-live-chat-secondary-text-color: var(--ba-muted) !important;
+  --yt-live-chat-tertiary-text-color: var(--ba-faint) !important;
+  --yt-live-chat-icon-button-color: var(--ba-ink) !important;
+  --yt-live-chat-enabled-send-button-color: var(--ba-accent) !important;
+  --yt-live-chat-text-input-field-active-underline-color: var(--ba-accent) !important;
+  --yt-live-chat-text-input-field-inactive-underline-color: var(--ba-line) !important;
+  --yt-live-chat-text-input-field-placeholder-color: var(--ba-muted) !important;
+  --yt-live-chat-dialog-background-color: var(--ba-paper) !important;
+  --yt-live-chat-dialog-text-color: var(--ba-ink) !important;
+  --yt-live-chat-vem-background-color: var(--ba-surface-alt) !important;
+  --yt-live-chat-ninja-message-background-color: var(--ba-surface) !important;
+  --yt-live-chat-ticker-arrow-background: var(--ba-paper) !important;
+}
+
+ytd-live-chat-frame {
+  border: 1px solid var(--ba-line) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  box-shadow: var(--ba-shadow-card) !important;
+}
+
+yt-live-chat-header-renderer {
+  background: linear-gradient(108deg, var(--ba-momo-header) 0%, var(--ba-momo-header-deep) 100%) !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--ba-momo-header-deep) 55%, var(--ba-line)) !important;
+}
+yt-live-chat-header-renderer *,
+yt-live-chat-header-renderer yt-icon,
+yt-live-chat-header-renderer #title {
+  color: #ffffff !important;
+}
+yt-live-chat-header-renderer #primary-content::before {
+  content: "MomoTalk";
+  display: inline-flex;
+  align-items: center;
+  margin-right: 8px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+yt-live-chat-renderer #item-scroller {
+  background: var(--ba-surface) !important;
+}
+
+yt-live-chat-text-message-renderer {
+  margin: 4px 8px !important;
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--ba-paper) 88%, var(--ba-surface)) !important;
+  border: 1px solid color-mix(in srgb, var(--ba-line) 70%, transparent) !important;
+}
+yt-live-chat-text-message-renderer #author-name {
+  color: var(--ba-accent) !important;
+  font-weight: 700 !important;
+}
+yt-live-chat-text-message-renderer #message {
+  color: var(--ba-ink) !important;
+}
+
+yt-live-chat-message-input-renderer {
+  background: var(--ba-paper) !important;
+  border-top: 1px solid var(--ba-line) !important;
+}
+
+/* Optional SCHALE Cyan live chat header override */
+@container style(--ba-live-chat: schale) {
+  yt-live-chat-header-renderer {
+    background: linear-gradient(108deg, var(--ba-navy-tab) 0%, color-mix(in srgb, var(--ba-navy-tab) 78%, var(--ba-accent)) 100%) !important;
+  }
+  yt-live-chat-header-renderer #primary-content::before {
+    content: "SCHALE";
+    background: color-mix(in srgb, var(--ba-accent) 32%, transparent);
+    color: var(--ba-gold);
+  }
+}

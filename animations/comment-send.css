@@ -1,0 +1,55 @@
+/* ba-comment-send: 1100ms SCHALE paper-plane launch from the Comment submit button.
+   Root-owned body::after survives YouTube collapsing the comment box after submit. */
+@property --ba-comment-send-phase {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@layer ba-comment-send {
+  ytd-commentbox #submit-button button:active:not(:disabled):not([aria-disabled="true"]),
+  ytd-comment-dialog-renderer #submit-button button:active:not(:disabled):not([aria-disabled="true"]) {
+    anchor-name: --ba-comment-send-source !important;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    width: 76px;
+    height: 76px;
+    left: -160px;
+    top: -160px;
+    pointer-events: none;
+    z-index: 2147483645;
+    --ba-comment-send-phase: 0;
+    --ba-comment-send-progress: calc(1 - var(--ba-comment-send-phase));
+    --ba-comment-send-flight: clamp(0, calc((var(--ba-comment-send-progress) - .1) / .9), 1);
+    opacity: clamp(0, min(calc(var(--ba-comment-send-progress) * 8), calc(var(--ba-comment-send-phase) * 4)), 1);
+    transition:
+      --ba-comment-send-phase 1100ms linear,
+      left 1100ms steps(1, jump-end),
+      top 1100ms steps(1, jump-end) !important;
+    background: center / contain no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='m12 63 14-14m-7 20 12-12m-2-17 7-7' fill='none' stroke='%2380ddf5' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='m17 54 9-9' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M30 30 68 16 54 54 46 38Z' fill='%2380ddf5' stroke='%231d7198' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='m46 38 22-22-16 28Z' fill='%23e7fbff'/%3E%3Cpath d='m46 38-2 13 8-7' fill='%2344bada' stroke='%231d7198' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='m34 30 29-11' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    transform:
+      translate(calc(var(--ba-comment-send-flight) * 32px), calc(8px - var(--ba-comment-send-flight) * 74px))
+      rotate(calc(-12deg + var(--ba-comment-send-flight) * 18deg))
+      scale(calc(.9 + min(var(--ba-comment-send-progress) * .7, .14)));
+  }
+
+  body:has(:is(ytd-commentbox, ytd-comment-dialog-renderer) #submit-button button:active:not(:disabled):not([aria-disabled="true"]))::after {
+    --ba-comment-send-phase: 1;
+    left: calc(anchor(--ba-comment-send-source center) - 38px);
+    top: calc(anchor(--ba-comment-send-source top) - 68px);
+    transition: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @container not style(--ba-motion: always) {
+      body::after {
+        transform: none;
+        background-image: none;
+      }
+    }
+  }
+}
