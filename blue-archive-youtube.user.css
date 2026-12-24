@@ -607,7 +607,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      Layered Non-Image Canvas (No photo wallpaper, never a flat pure color)
      ======================================================================== */
   html {
-    background: var(--ba-canvas-gradient) fixed !important;
+    background: var(--ba-page) !important;
     background-color: var(--ba-page) !important;
     color: var(--ba-ink) !important;
   }
@@ -617,6 +617,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     position: relative;
     isolation: isolate;
     min-height: 100dvh;
+  }
+  /* A fixed root background repaints the page on scroll. Keep the gradient on
+     its own viewport-sized layer, below the independently adjustable texture.
+     Promote only this decoration; app ancestors must not trap fixed chrome. */
+  html::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+    background: var(--ba-canvas-gradient);
+    will-change: transform;
   }
   body::before {
     content: "";
@@ -989,6 +1001,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     color: var(--ba-muted) !important;
   }
 
+  /* Native watch-page ambient lighting follows YouTube's appearance, not Stylus.
+     Its dark scrim and canvas cover our light background when html[dark] stays
+     enabled. Hide only that decoration; leave the player and its pixels alone. */
+  :is(ytd-watch-flexy, ytd-watch-grid) :is(#cinematics, #cinematics-container),
   /* Shorts ambient lighting paints behind the action bar, outside the video. */
   ytd-shorts :is(#shorts-cinematic-container, #cinematic-shorts-scrim) {
     display: none !important;
@@ -1004,10 +1020,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     background-color: var(--ba-accent-soft) !important;
   }
 
-  /* Native desktop page colors. Keep video chrome and immersive headers separate. */
-  :is(ytd-browse:not([page-subtype="playlist"]), ytd-search, ytd-settings-sidebar-renderer, ytd-guide-renderer,
-      ytd-watch-metadata, ytd-comments, ytd-watch-flexy #secondary,
-      ytd-multi-page-menu-renderer, ytd-menu-popup-renderer, ytd-notification-renderer) {
+  /* Desktop components share these tokens across pages and detached popups.
+     Keep native colors over video and thumbnail-backed playlist headers. */
+  :is(ytd-browse:not([page-subtype="playlist"]), ytd-search, ytd-settings-sidebar-renderer,
+      ytd-guide-renderer, ytd-mini-guide-renderer, ytd-masthead, ytd-watch-metadata,
+      ytd-comments, ytd-watch-flexy #secondary, ytd-playlist-panel-renderer,
+      ytd-engagement-panel-section-list-renderer, ytd-notification-renderer,
+      ytd-popup-container, ytd-multi-page-menu-renderer, ytd-menu-popup-renderer,
+      tp-yt-paper-dialog, tp-yt-iron-dropdown, tp-yt-paper-listbox, tp-yt-paper-tooltip,
+      yt-sheet-view-model, .ytContextualSheetLayoutHost, .ytSpecDialogLayoutHost,
+      .ytListViewModelHost, yt-unified-share-panel-renderer),
+  :is(ytd-popup-container, tp-yt-paper-dialog, tp-yt-iron-dropdown, yt-sheet-view-model)
+    :is([dark], [light]) {
     --tffc2fd3a644f6275: var(--ba-ink);
     --t4a6da19e16bf221a: var(--ba-muted);
     --t6216186c28b3834b: var(--ba-paper);
@@ -1015,6 +1039,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     --t2d807bb79e75606d: var(--ba-accent);
     --t3e41d7b17b187f69: var(--ba-paper);
     --t518e925f61bdcb91: var(--ba-paper);
+    --t08a7c6c176cbc5c2: var(--ba-paper);
+    --t7f4f2c6d54836ce0: var(--ba-surface-alt);
+    --t416e5931fc464589: var(--ba-surface-hover);
+    --tf3fc855af2285f5f: var(--ba-line-strong);
+    --t7e34d5baa4ea6277: var(--ba-faint);
+    --t1405e70a39276293: var(--ba-accent);
+    --t8cdc9846a76caf1f: color-mix(in srgb, var(--ba-ink) 88%, var(--ba-paper));
+    --t20480717de80f555: color-mix(in srgb, var(--ba-ink) 12%, transparent);
+    --td545df04e2c659d7: var(--ba-danger-ink);
+    --t904a88c623ca27ab: var(--ba-success-ink);
+    --tfa3475c508f5dfef: var(--ba-accent-soft);
   }
   .ytLockupMetadataViewModelOverlay .ytLockupMetadataViewModelTitle {
     color: white !important;
@@ -1157,15 +1192,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   /* Tonal action buttons (Like, Dislike, Share, Save, Download, Clip) */
   ytd-watch-metadata #actions button.ytSpecButtonShapeNextTonal,
-  ytd-watch-metadata #actions button.yt-spec-button-shape-next--tonal,
-  ytd-watch-metadata #actions .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper {
-    background: color-mix(in srgb, var(--ba-paper) 84%, var(--ba-surface)) !important;
-    border-color: var(--ba-line) !important;
-    color: var(--ba-ink) !important;
-  }
-  ytd-watch-metadata #actions button.ytSpecButtonShapeNextTonal,
   ytd-watch-metadata #actions button.yt-spec-button-shape-next--tonal {
+    background: color-mix(in srgb, var(--ba-paper) 84%, var(--ba-surface)) !important;
+    color: var(--ba-ink) !important;
     border: 1px solid var(--ba-line) !important;
+  }
+  /* Let the rounded buttons paint the pair without clipping Like sparkles. */
+  ytd-watch-metadata #actions .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper {
+    background: transparent !important;
+  }
+  ytd-watch-metadata #actions .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper like-button-view-model button {
+    border-inline-end: 0 !important;
   }
   ytd-watch-metadata #actions button.ytSpecButtonShapeNextTonal:hover,
   ytd-watch-metadata #actions button.yt-spec-button-shape-next--tonal:hover {
@@ -1214,11 +1251,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   ytd-shorts ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] {
     background: var(--ba-paper) !important;
     border-color: var(--ba-line) !important;
-    /* YouTube's current primary, secondary, inverse and divider tokens. */
-    --tffc2fd3a644f6275: var(--ba-ink);
-    --t4a6da19e16bf221a: var(--ba-muted);
-    --t6216186c28b3834b: var(--ba-paper);
-    --td8562cdc203bc683: var(--ba-line);
   }
   ytd-shorts ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] > #content {
     background: var(--ba-paper) !important;
@@ -1331,6 +1363,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     border: 1px solid var(--ba-line) !important;
     box-shadow: var(--ba-shadow-popup) !important;
     color: var(--ba-ink) !important;
+  }
+  /* The sheet owns its background and shadow, including the nested list. */
+  .ytContextualSheetLayoutHost,
+  .ytSpecDialogLayoutHost {
+    background: var(--ba-paper) !important;
+    color: var(--ba-ink) !important;
+  }
+  .ytContextualSheetLayoutHost .ytListViewModelHost {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
   ytd-menu-service-item-renderer:hover,
   ytd-menu-navigation-item-renderer:hover,
@@ -1630,10 +1675,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   tp-yt-iron-dropdown yt-list-item-view-model:has(path[d^="M2 2.864v6.277"]) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg),
   ytd-menu-popup-renderer :is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, ytd-menu-service-item-download-renderer):has(path[d^="M2 2.864v6.277"]) .ytIconWrapperHost:not(:has(svg)),
   tp-yt-iron-dropdown yt-list-item-view-model:has(path[d^="M2 2.864v6.277"]) .ytIconWrapperHost:not(:has(svg)) { background: url("data:image/webp;base64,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") center / contain no-repeat !important; }
-  ytd-menu-popup-renderer :is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, ytd-menu-service-item-download-renderer):has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg),
-  tp-yt-iron-dropdown yt-list-item-view-model:has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg),
-  ytd-menu-popup-renderer :is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, ytd-menu-service-item-download-renderer):has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]) .ytIconWrapperHost:not(:has(svg)),
-  tp-yt-iron-dropdown yt-list-item-view-model:has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]) .ytIconWrapperHost:not(:has(svg)) { background: url("data:image/webp;base64,UklGRmwBAABXRUJQVlA4TF8BAAAvIsAMEA/CoG0jSd6PP8JDctKEBsO2bSPJPuD2H+z2eZ1YYdu2DdP1/8EFxDCybTM3tkrJpIX0X4Ft2/Fd/RaqHxEMk4F6J77GXyFhxTHCi02h9QsK+CWomoUx2qsHeORUxeyygAcDBNBAAnYJ4IJ7gORywC4sQwYjQkfGdM4Jh0qeHL/YoG875mYCv55G2OFYkAjiK8CjoXljDUvjLncaYEmSbdq6tq3n965tY89/VF77fatXRP8JJmlse0agteIuuQzzXKh7YtbOqWiAmGa++gbcRQAIevWFnwAi1sJeegP21utgwJ566OzlPOhnNTr9+pyM8PzgnVAdR/1eROUUzz0bx8dx2ANFKHuXN3o/tnsgSD7dLQfe9nIusUT+frXCXs0hfeebizbdUjUYYyucvR4qpaKWjnLg5VC1oh34PNQKymzJCxAP4Fwvcrm5nk5ma0Hv1CjWzwIbCJ8uEAAA") center / contain no-repeat !important; filter: drop-shadow(0 0 0.8px light-dark(#263e57b3, transparent)) !important; }
+  ytd-menu-popup-renderer :is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, ytd-menu-service-item-download-renderer):has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]):not(.ytContextualSheetLayoutContentContainer *) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg),
+  tp-yt-iron-dropdown yt-list-item-view-model:has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]):not(.ytContextualSheetLayoutContentContainer *) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg),
+  ytd-menu-popup-renderer :is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, ytd-menu-service-item-download-renderer):has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]):not(.ytContextualSheetLayoutContentContainer *) .ytIconWrapperHost:not(:has(svg)),
+  tp-yt-iron-dropdown yt-list-item-view-model:has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]):not(.ytContextualSheetLayoutContentContainer *) .ytIconWrapperHost:not(:has(svg)) { background: url("data:image/webp;base64,UklGRmwBAABXRUJQVlA4TF8BAAAvIsAMEA/CoG0jSd6PP8JDctKEBsO2bSPJPuD2H+z2eZ1YYdu2DdP1/8EFxDCybTM3tkrJpIX0X4Ft2/Fd/RaqHxEMk4F6J77GXyFhxTHCi02h9QsK+CWomoUx2qsHeORUxeyygAcDBNBAAnYJ4IJ7gORywC4sQwYjQkfGdM4Jh0qeHL/YoG875mYCv55G2OFYkAjiK8CjoXljDUvjLncaYEmSbdq6tq3n965tY89/VF77fatXRP8JJmlse0agteIuuQzzXKh7YtbOqWiAmGa++gbcRQAIevWFnwAi1sJeegP21utgwJ566OzlPOhnNTr9+pyM8PzgnVAdR/1eROUUzz0bx8dx2ANFKHuXN3o/tnsgSD7dLQfe9nIusUT+frXCXs0hfeebizbdUjUYYyucvR4qpaKWjnLg5VC1oh34PNQKymzJCxAP4Fwvcrm5nk5ma0Hv1CjWzwIbCJ8uEAAA") center / contain no-repeat !important; filter: drop-shadow(0 0 0.8px light-dark(#263e57b3, transparent)) !important; }
   yt-page-header-renderer :is(a,button):has(path[d^="M10 3.158V7.51"]) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg),
   ytd-menu-popup-renderer :is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, ytd-menu-service-item-download-renderer):has(path[d^="M10 3.158V7.51c-5.428"]) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg),
   tp-yt-iron-dropdown yt-list-item-view-model:has(path[d^="M10 3.158V7.51c-5.428"]) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg),
@@ -2004,8 +2049,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   ytd-multi-page-menu-renderer ytd-compact-link-renderer:not([has-secondary]):not(:has(a[href*="/paid_memberships"])):has(#content-icon path[d^="M12 1C5.925 1 1 5.925"]) :is(#content-icon, .content-icon, #primary-icon) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg) > :where(path, g, circle, rect, polygon, polyline, ellipse, line, use),
   ytd-menu-popup-renderer :is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, ytd-menu-service-item-download-renderer):has(path[d^="M2 2.864v6.277"]) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg) > :where(path, g, circle, rect, polygon, polyline, ellipse, line, use),
   tp-yt-iron-dropdown yt-list-item-view-model:has(path[d^="M2 2.864v6.277"]) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg) > :where(path, g, circle, rect, polygon, polyline, ellipse, line, use),
-  ytd-menu-popup-renderer :is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, ytd-menu-service-item-download-renderer):has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg) > :where(path, g, circle, rect, polygon, polyline, ellipse, line, use),
-  tp-yt-iron-dropdown yt-list-item-view-model:has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg) > :where(path, g, circle, rect, polygon, polyline, ellipse, line, use),
+  ytd-menu-popup-renderer :is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, ytd-menu-service-item-download-renderer):has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]):not(.ytContextualSheetLayoutContentContainer *) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg) > :where(path, g, circle, rect, polygon, polyline, ellipse, line, use),
+  tp-yt-iron-dropdown yt-list-item-view-model:has(path[d^="M19 2H5a2 2 0 00-2 2v16.887"]):not(.ytContextualSheetLayoutContentContainer *) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg) > :where(path, g, circle, rect, polygon, polyline, ellipse, line, use),
   yt-page-header-renderer :is(a,button):has(path[d^="M10 3.158V7.51"]) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg) > :where(path, g, circle, rect, polygon, polyline, ellipse, line, use),
   ytd-menu-popup-renderer :is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, ytd-menu-service-item-download-renderer):has(path[d^="M10 3.158V7.51c-5.428"]) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg) > :where(path, g, circle, rect, polygon, polyline, ellipse, line, use),
   tp-yt-iron-dropdown yt-list-item-view-model:has(path[d^="M10 3.158V7.51c-5.428"]) svg:not([role="progressbar"], [role="progressbar"] svg, [aria-live] svg) > :where(path, g, circle, rect, polygon, polyline, ellipse, line, use),
@@ -2221,6 +2266,7 @@ ytd-reel-player-overlay-renderer like-button-view-model {
   overflow: visible !important;
 }
 
+ytd-watch-metadata #actions like-button-view-model button[aria-pressed="true"],
 ytd-watch-metadata like-button-view-model button[aria-pressed="true"],
 ytd-watch-metadata like-button-view-model button[aria-pressed="true"] *,
 ytd-reel-player-overlay-renderer like-button-view-model button[aria-pressed="true"] {

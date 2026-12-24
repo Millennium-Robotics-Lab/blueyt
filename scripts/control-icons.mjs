@@ -136,7 +136,9 @@ const accountAndCreateMenuIcons = [
 // Video 3-dot menus & Shorts action rail (locale-independent SVG paths).
 const popupAndShortsIcons = [
   ['common-list-tablet', popupRow('M2 2.864v6.277')],
-  ['sns-bookmark', popupRow('M19 2H5a2 2 0 00-2 2v16.887')],
+  // Playlist rows use native outline/filled bookmarks to show membership.
+  ['sns-bookmark', popupRow('M19 2H5a2 2 0 00-2 2v16.887').map(row =>
+    row + ':not(.ytContextualSheetLayoutContentContainer *)')],
   ['common-share-curved', [
     'yt-page-header-renderer :is(a,button):has(path[d^="M10 3.158V7.51"])',
     ...popupRow('M10 3.158V7.51c-5.428'),

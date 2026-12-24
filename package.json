@@ -4,7 +4,7 @@
   "version": "1.0.5",
   "scripts": {
     "build": "node scripts/build.mjs && node scripts/specimen.mjs && node scripts/like-specimen.mjs",
-    "test": "node tests/theme-modes.cjs && node tests/surface-patterns.cjs && node tests/control-icons.cjs && node tests/like-animation.cjs && node tests/media-preservation.cjs && node tests/live-chat.cjs && node tests/sfx-userscript.cjs",
+    "test": "node tests/theme-modes.cjs && node tests/surface-patterns.cjs && node tests/scroll-paint.cjs && node tests/watch-canvas.cjs && node tests/control-icons.cjs && node tests/like-animation.cjs && node tests/media-preservation.cjs && node tests/live-chat.cjs && node tests/sfx-userscript.cjs",
     "test:release": "node tests/build-release.cjs",
     "test:install": "node tests/stylus-install.cjs",
     "release": "node scripts/release.mjs"

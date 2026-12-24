@@ -9,6 +9,7 @@ Browse page titles use Exo 2 ExtraBold Italic. Section headings and filter butto
 The desktop masthead uses the custom YouTube wordmark in both account variants. The style hides the region badge and the Premium sidebar shortcut.
 
 Photo, thumbnail, avatar, and video player content are never filtered or inverted.
+The theme hides YouTube's ambient backdrop on watch pages and Shorts so it cannot cover the selected theme canvas.
 
 ## Install
 
@@ -59,6 +60,10 @@ npm run test:release  # Verifies release archive contents and checksums
 ```
 
 Set `CHROME_PATH=/usr/bin/google-chrome` to run tests with a local Chrome installation.
+
+The canvas gradient uses a separate fixed layer to avoid repainting the root background on each scroll frame.
+The scroll regression test records Chromium paint events over a watch-page fixture in both appearance modes and all four textures.
+This fixture does not measure frame rates on a live YouTube page.
 
 ## Credits & scope
 

@@ -375,7 +375,7 @@
      Layered Non-Image Canvas (No photo wallpaper, never a flat pure color)
      ======================================================================== */
   html {
-    background: var(--ba-canvas-gradient) fixed !important;
+    background: var(--ba-page) !important;
     background-color: var(--ba-page) !important;
     color: var(--ba-ink) !important;
   }
@@ -385,6 +385,18 @@
     position: relative;
     isolation: isolate;
     min-height: 100dvh;
+  }
+  /* A fixed root background repaints the page on scroll. Keep the gradient on
+     its own viewport-sized layer, below the independently adjustable texture.
+     Promote only this decoration; app ancestors must not trap fixed chrome. */
+  html::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+    background: var(--ba-canvas-gradient);
+    will-change: transform;
   }
   body::before {
     content: "";
@@ -757,6 +769,10 @@
     color: var(--ba-muted) !important;
   }
 
+  /* Native watch-page ambient lighting follows YouTube's appearance, not Stylus.
+     Its dark scrim and canvas cover our light background when html[dark] stays
+     enabled. Hide only that decoration; leave the player and its pixels alone. */
+  :is(ytd-watch-flexy, ytd-watch-grid) :is(#cinematics, #cinematics-container),
   /* Shorts ambient lighting paints behind the action bar, outside the video. */
   ytd-shorts :is(#shorts-cinematic-container, #cinematic-shorts-scrim) {
     display: none !important;
@@ -772,10 +788,18 @@
     background-color: var(--ba-accent-soft) !important;
   }
 
-  /* Native desktop page colors. Keep video chrome and immersive headers separate. */
-  :is(ytd-browse:not([page-subtype="playlist"]), ytd-search, ytd-settings-sidebar-renderer, ytd-guide-renderer,
-      ytd-watch-metadata, ytd-comments, ytd-watch-flexy #secondary,
-      ytd-multi-page-menu-renderer, ytd-menu-popup-renderer, ytd-notification-renderer) {
+  /* Desktop components share these tokens across pages and detached popups.
+     Keep native colors over video and thumbnail-backed playlist headers. */
+  :is(ytd-browse:not([page-subtype="playlist"]), ytd-search, ytd-settings-sidebar-renderer,
+      ytd-guide-renderer, ytd-mini-guide-renderer, ytd-masthead, ytd-watch-metadata,
+      ytd-comments, ytd-watch-flexy #secondary, ytd-playlist-panel-renderer,
+      ytd-engagement-panel-section-list-renderer, ytd-notification-renderer,
+      ytd-popup-container, ytd-multi-page-menu-renderer, ytd-menu-popup-renderer,
+      tp-yt-paper-dialog, tp-yt-iron-dropdown, tp-yt-paper-listbox, tp-yt-paper-tooltip,
+      yt-sheet-view-model, .ytContextualSheetLayoutHost, .ytSpecDialogLayoutHost,
+      .ytListViewModelHost, yt-unified-share-panel-renderer),
+  :is(ytd-popup-container, tp-yt-paper-dialog, tp-yt-iron-dropdown, yt-sheet-view-model)
+    :is([dark], [light]) {
     --tffc2fd3a644f6275: var(--ba-ink);
     --t4a6da19e16bf221a: var(--ba-muted);
     --t6216186c28b3834b: var(--ba-paper);
@@ -783,6 +807,17 @@
     --t2d807bb79e75606d: var(--ba-accent);
     --t3e41d7b17b187f69: var(--ba-paper);
     --t518e925f61bdcb91: var(--ba-paper);
+    --t08a7c6c176cbc5c2: var(--ba-paper);
+    --t7f4f2c6d54836ce0: var(--ba-surface-alt);
+    --t416e5931fc464589: var(--ba-surface-hover);
+    --tf3fc855af2285f5f: var(--ba-line-strong);
+    --t7e34d5baa4ea6277: var(--ba-faint);
+    --t1405e70a39276293: var(--ba-accent);
+    --t8cdc9846a76caf1f: color-mix(in srgb, var(--ba-ink) 88%, var(--ba-paper));
+    --t20480717de80f555: color-mix(in srgb, var(--ba-ink) 12%, transparent);
+    --td545df04e2c659d7: var(--ba-danger-ink);
+    --t904a88c623ca27ab: var(--ba-success-ink);
+    --tfa3475c508f5dfef: var(--ba-accent-soft);
   }
   .ytLockupMetadataViewModelOverlay .ytLockupMetadataViewModelTitle {
     color: white !important;
@@ -925,15 +960,17 @@
 
   /* Tonal action buttons (Like, Dislike, Share, Save, Download, Clip) */
   ytd-watch-metadata #actions button.ytSpecButtonShapeNextTonal,
-  ytd-watch-metadata #actions button.yt-spec-button-shape-next--tonal,
-  ytd-watch-metadata #actions .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper {
-    background: color-mix(in srgb, var(--ba-paper) 84%, var(--ba-surface)) !important;
-    border-color: var(--ba-line) !important;
-    color: var(--ba-ink) !important;
-  }
-  ytd-watch-metadata #actions button.ytSpecButtonShapeNextTonal,
   ytd-watch-metadata #actions button.yt-spec-button-shape-next--tonal {
+    background: color-mix(in srgb, var(--ba-paper) 84%, var(--ba-surface)) !important;
+    color: var(--ba-ink) !important;
     border: 1px solid var(--ba-line) !important;
+  }
+  /* Let the rounded buttons paint the pair without clipping Like sparkles. */
+  ytd-watch-metadata #actions .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper {
+    background: transparent !important;
+  }
+  ytd-watch-metadata #actions .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper like-button-view-model button {
+    border-inline-end: 0 !important;
   }
   ytd-watch-metadata #actions button.ytSpecButtonShapeNextTonal:hover,
   ytd-watch-metadata #actions button.yt-spec-button-shape-next--tonal:hover {
@@ -982,11 +1019,6 @@
   ytd-shorts ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] {
     background: var(--ba-paper) !important;
     border-color: var(--ba-line) !important;
-    /* YouTube's current primary, secondary, inverse and divider tokens. */
-    --tffc2fd3a644f6275: var(--ba-ink);
-    --t4a6da19e16bf221a: var(--ba-muted);
-    --t6216186c28b3834b: var(--ba-paper);
-    --td8562cdc203bc683: var(--ba-line);
   }
   ytd-shorts ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] > #content {
     background: var(--ba-paper) !important;
@@ -1099,6 +1131,19 @@
     border: 1px solid var(--ba-line) !important;
     box-shadow: var(--ba-shadow-popup) !important;
     color: var(--ba-ink) !important;
+  }
+  /* The sheet owns its background and shadow, including the nested list. */
+  .ytContextualSheetLayoutHost,
+  .ytSpecDialogLayoutHost {
+    background: var(--ba-paper) !important;
+    color: var(--ba-ink) !important;
+  }
+  .ytContextualSheetLayoutHost .ytListViewModelHost {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
   ytd-menu-service-item-renderer:hover,
   ytd-menu-navigation-item-renderer:hover,

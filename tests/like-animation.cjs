@@ -13,17 +13,28 @@ function css(overrides = {}) {
 (async () => {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage();
+    const page = await browser.newPage({ viewport: { width: 1280, height: 100 }, deviceScaleFactor: 8 });
     await page.setContent(`<style id="theme">${css()}</style>
       <style>
         #actions ytd-menu-renderer { overflow: auto hidden; }
+        #actions button { display: flex; height: 40px; align-items: center; padding: 0 16px; }
         .segmented.start::after { width: 1px; height: 24px; background: black; }
       </style>
       <ytd-watch-metadata><div id="actions"><ytd-menu-renderer>
+        <div class="ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper" style="display:flex">
         <like-button-view-model>
-          <button class="segmented start" id="like" aria-pressed="false"><span class="ytSpecButtonShapeNextIcon"><svg width="24" height="24"><path d="M0 0h10v10z"/></svg></span><span>42</span></button>
+          <button class="segmented start ytSpecButtonShapeNextTonal" style="border-radius:20px 0 0 20px" id="like" aria-pressed="false"><span class="ytSpecButtonShapeNextIcon"><svg width="24" height="24"><path d="M0 0h10v10z"/></svg></span><span>42</span></button>
         </like-button-view-model>
+        <dislike-button-view-model><button class="yt-spec-button-shape-next--tonal" style="border-radius:0 20px 20px 0" aria-label="Dislike"><svg width="24" height="24"><path d="M0 0h10v10z"/></svg></button></dislike-button-view-model>
+        </div>
       </ytd-menu-renderer></div></ytd-watch-metadata>`);
+
+    const pair = await page.locator('.ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper').evaluate(wrapper => {
+      const [like, dislike] = wrapper.querySelectorAll('button');
+      return [getComputedStyle(wrapper).backgroundColor, getComputedStyle(like).borderInlineEndWidth,
+        getComputedStyle(dislike).borderInlineStartWidth];
+    });
+    assert.deepEqual(pair, ['rgba(0, 0, 0, 0)', '0px', '1px'], 'Transparent corners and one divider');
 
     const beforeUnliked = await page.locator('#like').evaluate(el => ({
       op: getComputedStyle(el, '::before').opacity,

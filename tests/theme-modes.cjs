@@ -65,6 +65,40 @@ function contrast(a, b) {
                 </div>
               </ytd-engagement-panel-section-list-renderer>
             </ytd-shorts>
+            <style>
+              [dark] { --tffc2fd3a644f6275:#f1f1f1; --t3e41d7b17b187f69:#0f0f0f; }
+              [light] { --tffc2fd3a644f6275:#0f0f0f; --t3e41d7b17b187f69:white; }
+              #share-heading, #share-url, #menu-item, #dialog-heading { color:var(--tffc2fd3a644f6275); }
+              #share-bar { background:var(--t3e41d7b17b187f69); }
+              #share-time { color:var(--t4a6da19e16bf221a); }
+            </style>
+            <ytd-popup-container>
+              <tp-yt-paper-dialog>
+                <yt-unified-share-panel-renderer>
+                  <span id="share-heading">Share</span>
+                  <yt-copy-link-renderer id="share-bar"><input id="share-url"></yt-copy-link-renderer>
+                  <yt-start-at-renderer id="share-time">Start at</yt-start-at-renderer>
+                </yt-unified-share-panel-renderer>
+              </tp-yt-paper-dialog>
+              <div ${nativeDark ? 'dark' : 'light'}><span id="menu-item">Menu</span></div>
+            </ytd-popup-container>
+            <div class="ytSpecDialogLayoutHost"><span id="dialog-heading">Confirm</span></div>
+            <tp-yt-iron-dropdown>
+              <div id="save-sheet" class="ytContextualSheetLayoutHost">
+                <div class="ytContextualSheetLayoutContentContainer">
+                  <div class="ytListViewModelHost" id="playlists">
+                    <yt-list-item-view-model><svg><path id="bookmark" d="M19 2H5a2 2 0 00-2 2v16.887"/></svg></yt-list-item-view-model>
+                  </div>
+                </div>
+                <button id="new-playlist" style="background:var(--t7f4f2c6d54836ce0);color:var(--tffc2fd3a644f6275)">New playlist</button>
+              </div>
+            </tp-yt-iron-dropdown>
+            <tp-yt-paper-dialog><div id="create-dialog" class="ytSpecDialogLayoutHost">
+              <div class="ytCreatePlaylistDialogFormViewModelHost">
+                <textarea id="playlist-title" style="color:var(--tffc2fd3a644f6275)"></textarea>
+              </div>
+              <button id="create" style="background:var(--tffc2fd3a644f6275);color:var(--t6216186c28b3834b)">Create</button>
+            </div></tp-yt-paper-dialog>
             <div id="sys-panel" style="background:var(--yt-sys-color-baseline--raised-background);color:var(--yt-sys-color-baseline--text-primary)">Panel</div>
             <div id="spec-panel" style="background:var(--yt-spec-raised-background);color:var(--yt-spec-text-primary)">Spec</div>
             <div id="cta" style="color:var(--yt-sys-color-baseline--call-to-action)">CTA</div>
@@ -85,6 +119,21 @@ function contrast(a, b) {
           const expectedInk = dark ? 'rgb(225, 237, 248)' : 'rgb(38, 62, 87)';
           const expectedAccent = dark ? 'rgb(103, 213, 244)' : 'rgb(0, 127, 168)';
 
+          for (const id of ['share-heading', 'share-url', 'menu-item', 'dialog-heading']) {
+            assert.equal(await get(id, 'color'), expectedInk, id);
+          }
+          assert.equal(await get('share-bar', 'backgroundColor'), expectedPaper);
+          assert.equal(await get('share-time', 'color'), dark ? 'rgb(154, 176, 197)' : 'rgb(81, 107, 128)');
+          for (const id of ['save-sheet', 'create-dialog']) {
+            assert.equal(await get(id, 'backgroundColor'), expectedPaper);
+            assert.equal(await get(id, 'color'), expectedInk);
+          }
+          assert.equal(await get('bookmark', 'opacity'), '1');
+          assert.equal(await get('playlists', 'boxShadow'), 'none');
+          assert.equal(await get('playlist-title', 'color'), expectedInk);
+          assert.equal(await get('create', 'color'), expectedPaper);
+          assert.equal(await get('create', 'backgroundColor'), expectedInk);
+          assert(contrast(await get('new-playlist', 'color'), await get('new-playlist', 'backgroundColor')) >= 4.5);
           assert.equal(await get('logo', 'backgroundPositionY'), '1px');
           for (const id of ['intro', 'hub']) {
             assert.match(await get(id, 'fontFamily'), /Exo 2/);
@@ -114,9 +163,14 @@ function contrast(a, b) {
           assert.equal(await get('spec-panel', 'backgroundColor'), expectedPaper, `${mode}/${nativeDark}/${system} spec panel`);
           assert.equal(await get('cta', 'color'), expectedAccent, `${mode}/${nativeDark}/${system} cta accent`);
 
-          // Page canvas must never be a flat pure color; html has layered atmospheric gradient
-          const htmlBgImg = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundImage);
-          assert(htmlBgImg.includes('gradient'), `${mode}/${system}: html uses layered gradient, not flat color`);
+          // The atmospheric gradient lives below the texture on a fixed decoration.
+          const canvas = await page.evaluate(() => {
+            const style = getComputedStyle(document.documentElement, '::before');
+            return { image: style.backgroundImage, position: style.position, z: style.zIndex };
+          });
+          assert(canvas.image.includes('gradient'), `${mode}/${system}: canvas uses layered gradient`);
+          assert.equal(canvas.position, 'fixed');
+          assert.equal(canvas.z, '-2');
 
           assert.equal(await get('endpoint', 'backgroundImage'), 'none');
           assert.equal(await get('endpoint', 'boxShadow'), 'none');
