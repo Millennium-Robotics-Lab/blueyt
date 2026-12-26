@@ -13,27 +13,27 @@ ytd-watch-metadata segmented-like-dislike-button-view-model,
 ytd-watch-metadata segmented-like-dislike-button-view-model yt-smartimation,
 ytd-watch-metadata segmented-like-dislike-button-view-model .ytSmartImationsContent,
 ytd-watch-metadata segmented-like-dislike-button-view-model .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper,
-ytd-reel-player-overlay-renderer like-button-view-model {
+:is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model {
   overflow: visible !important;
 }
 
 ytd-watch-metadata #actions like-button-view-model button[aria-pressed="true"],
 ytd-watch-metadata like-button-view-model button[aria-pressed="true"],
 ytd-watch-metadata like-button-view-model button[aria-pressed="true"] *,
-ytd-reel-player-overlay-renderer like-button-view-model button[aria-pressed="true"] {
+:is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button[aria-pressed="true"] {
   color: light-dark(#ce1764, #f39ac4) !important;
 }
 
 ytd-watch-metadata like-button-view-model button,
-ytd-reel-player-overlay-renderer like-button-view-model button {
+:is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button {
   position: relative !important;
   overflow: visible !important;
 }
 
 ytd-watch-metadata like-button-view-model button::before,
 ytd-watch-metadata like-button-view-model button::after,
-ytd-reel-player-overlay-renderer like-button-view-model button::before,
-ytd-reel-player-overlay-renderer like-button-view-model button::after {
+:is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button::before,
+:is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button::after {
   content: "";
   position: absolute;
   left: var(--ba-like-icon-offset, 24px);
@@ -45,12 +45,12 @@ ytd-reel-player-overlay-renderer like-button-view-model button::after {
   transition: none !important;
 }
 
-ytd-reel-player-overlay-renderer like-button-view-model button {
+:is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button {
   --ba-like-icon-offset: 50%;
 }
 
 ytd-watch-metadata like-button-view-model button::before,
-ytd-reel-player-overlay-renderer like-button-view-model button::before {
+:is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button::before {
   width: 32px;
   height: 28px;
   z-index: 4;
@@ -62,7 +62,7 @@ ytd-reel-player-overlay-renderer like-button-view-model button::before {
 }
 
 ytd-watch-metadata like-button-view-model button[aria-pressed="true"]::before,
-ytd-reel-player-overlay-renderer like-button-view-model button[aria-pressed="true"]::before {
+:is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button[aria-pressed="true"]::before {
   translate: -50% -50%;
   scale: 0.78;
   opacity: 1;
@@ -73,7 +73,7 @@ ytd-reel-player-overlay-renderer like-button-view-model button[aria-pressed="tru
 }
 
 ytd-watch-metadata like-button-view-model button::after,
-ytd-reel-player-overlay-renderer like-button-view-model button::after {
+:is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button::after {
   /* YouTube uses the same pseudo-element for its segmented button divider. */
   width: 72px !important;
   height: 72px !important;
@@ -93,7 +93,7 @@ ytd-reel-player-overlay-renderer like-button-view-model button::after {
 }
 
 ytd-watch-metadata like-button-view-model button[aria-pressed="true"]::after,
-ytd-reel-player-overlay-renderer like-button-view-model button[aria-pressed="true"]::after {
+:is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button[aria-pressed="true"]::after {
   scale: 1.42;
   opacity: 0;
   transition:
@@ -105,7 +105,7 @@ ytd-watch-metadata like-button-view-model button[aria-pressed="true"] .ytSpecBut
 ytd-watch-metadata like-button-view-model button[aria-pressed="true"] .yt-spec-button-shape-next__icon svg,
 ytd-watch-metadata like-button-view-model button[aria-pressed="true"] yt-icon svg,
 ytd-watch-metadata like-button-view-model button[aria-pressed="true"] yt-animated-icon,
-ytd-reel-player-overlay-renderer like-button-view-model button[aria-pressed="true"] svg {
+:is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button[aria-pressed="true"] svg {
   opacity: 0 !important;
 }
 
@@ -115,16 +115,16 @@ ytd-reel-player-overlay-renderer like-button-view-model button[aria-pressed="tru
     ytd-watch-metadata like-button-view-model button[aria-pressed="true"]::before,
     ytd-watch-metadata like-button-view-model button::after,
     ytd-watch-metadata like-button-view-model button[aria-pressed="true"]::after,
-    ytd-reel-player-overlay-renderer like-button-view-model button::before,
-    ytd-reel-player-overlay-renderer like-button-view-model button[aria-pressed="true"]::before,
-    ytd-reel-player-overlay-renderer like-button-view-model button::after,
-    ytd-reel-player-overlay-renderer like-button-view-model button[aria-pressed="true"]::after {
+    :is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button::before,
+    :is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button[aria-pressed="true"]::before,
+    :is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button::after,
+    :is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button[aria-pressed="true"]::after {
       transition: none !important;
     }
     ytd-watch-metadata like-button-view-model button::after,
     ytd-watch-metadata like-button-view-model button[aria-pressed="true"]::after,
-    ytd-reel-player-overlay-renderer like-button-view-model button::after,
-    ytd-reel-player-overlay-renderer like-button-view-model button[aria-pressed="true"]::after {
+    :is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button::after,
+    :is(ytd-reel-player-overlay-renderer, reel-action-bar-view-model, ytd-reel-video-renderer #actions) like-button-view-model button[aria-pressed="true"]::after {
       content: none;
     }
   }

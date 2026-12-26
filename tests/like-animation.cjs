@@ -79,6 +79,22 @@ function css(overrides = {}) {
     await page.locator('#like').evaluate(el => el.setAttribute('aria-pressed', 'true'));
     assert.equal(await page.locator('yt-animated-icon').evaluate(el => getComputedStyle(el).opacity), '0');
 
+    for (const mode of ['light', 'dark']) {
+      await page.setContent(`<style>${css({ 'ba-mode': mode })}</style>
+        <ytd-shorts><reel-action-bar-view-model><like-button-view-model>
+          <button aria-pressed="false" style="width:48px;border:0"><svg></svg></button>
+        </like-button-view-model></reel-action-bar-view-model></ytd-shorts>`);
+      const button = page.locator('button');
+      for (const pressed of [true, false]) {
+        const state = await button.evaluate((el, pressed) => {
+          el.setAttribute('aria-pressed', String(pressed));
+          const heart = getComputedStyle(el, '::before');
+          return [heart.opacity, heart.left, getComputedStyle(el.querySelector('svg')).opacity];
+        }, pressed);
+        assert.deepEqual(state, pressed ? ['1', '24px', '0'] : ['0', '24px', '1'], mode);
+      }
+    }
+
     console.log('PASS: like-animation (heart burst, active color, reduced motion & always-animate override)');
   } finally {
     await browser.close();

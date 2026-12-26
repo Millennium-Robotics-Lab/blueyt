@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Blue Archive · Schale for YouTube
 @namespace    local.blueyt.schale
-@version      1.0.5
+@version      1.0.7
 @description  Blue Archive SCHALE light and Kivotos navy dark theme for YouTube with layered Shittim crystal surfaces (no photo wallpaper), Blueicons navigation glyphs, academy accents, MomoTalk live chat, and CSS action effects.
 @author       krisspy
 @preprocessor uso
@@ -22,7 +22,7 @@
 @var select ba-shorts "Shorts shelves" {"show:Show*":"show","hide:Hide":"hide"}
 ==/UserStyle== */
 
-@-moz-document domain("youtube.com"), domain("www.youtube.com"), domain("m.youtube.com") {
+@-moz-document regexp("https?://(www[.]|m[.])?youtube[.]com/(?!embed(/|[?#]|$)).*") {
   /* Artwork credit: Blue Archive UI glyphs from the Blueicons catalog
      (https://millennium-robotics-lab.github.io/blueicons/) and design grammar
      referenced from Blue Archive © NEXON Games Co., Ltd. and respective rights holders.

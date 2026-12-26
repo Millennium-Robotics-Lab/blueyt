@@ -43,7 +43,7 @@ const source = fs.readFileSync(sourcePath, 'utf8');
       if (url.href === 'https://blueyt-fixture.test/blue-archive-youtube.user.css') {
         return route.fulfill({ contentType: 'text/css', body: source });
       }
-      if (url.href === 'https://www.youtube.com/blueyt-ci-fixture') {
+      if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'studio.youtube.com'].includes(url.hostname)) {
         return route.fulfill({
           contentType: 'text/html',
           body: `<!doctype html><html><body><ytd-app>
@@ -77,6 +77,27 @@ const source = fs.readFileSync(sourcePath, 'utf8');
     await installer.goto(`chrome-extension://${id}/install-usercss.html?updateUrl=https%3A%2F%2Fblueyt-fixture.test%2Fblue-archive-youtube.user.css`);
     await installer.locator('button.install').click({ timeout: 60000 });
     await installer.waitForFunction(() => document.querySelector('button.install')?.disabled, { timeout: 60000 });
+
+    const scope = await context.newPage();
+    for (const [location, themed] of [
+      ['www.youtube.com/embed/video?autoplay=1', false],
+      ['studio.youtube.com/channel/test/videos/upload', false],
+      ['www.youtube.com/live_chat?v=test', true],
+      ['m.youtube.com/watch?v=test', true],
+      ['youtube.com/shorts/test', true],
+    ]) {
+      await scope.goto('https://' + location);
+      // Stylus can inject after load. Give excluded pages time to show a late match.
+      const applied = await scope.waitForFunction(
+        () => !!getComputedStyle(document.documentElement).getPropertyValue('--ba-like-heart'),
+        null, { timeout: themed ? 15000 : 1500 },
+      ).then(() => true, error => {
+        if (error.name === 'TimeoutError') return false;
+        throw error;
+      });
+      assert.equal(applied, themed, location);
+    }
+    await scope.close();
 
     // 2. Verify default Light mode + Shittim crystal facets on mocked youtube.com origin & after reload
     const page = await context.newPage();
