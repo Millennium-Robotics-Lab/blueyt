@@ -2124,7 +2124,14 @@ yt-live-chat-header-renderer yt-icon,
 yt-live-chat-header-renderer #title {
   color: #ffffff !important;
 }
+/* Keep the badge and YouTube's chat selector on one line. */
+yt-live-chat-header-renderer #primary-content {
+  display: flex !important;
+  align-items: center;
+  min-width: 0;
+}
 yt-live-chat-header-renderer #primary-content::before {
+  flex-shrink: 0;
   content: "MomoTalk";
   display: inline-flex;
   align-items: center;
@@ -2136,6 +2143,12 @@ yt-live-chat-header-renderer #primary-content::before {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.04em;
+}
+
+@media (max-width: 350px) {
+  yt-live-chat-header-renderer #primary-content::before {
+    display: none !important;
+  }
 }
 
 yt-live-chat-renderer #item-scroller {
@@ -2152,6 +2165,10 @@ yt-live-chat-text-message-renderer {
 yt-live-chat-text-message-renderer #author-name {
   color: var(--ba-accent) !important;
   font-weight: 700 !important;
+}
+yt-live-chat-text-message-renderer #author-name.owner {
+  background-color: var(--ba-ink) !important;
+  color: var(--ba-paper) !important;
 }
 yt-live-chat-text-message-renderer #message {
   color: var(--ba-ink) !important;

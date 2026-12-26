@@ -82,6 +82,10 @@ const source = fs.readFileSync(sourcePath, 'utf8');
     for (const [location, themed] of [
       ['www.youtube.com/embed/video?autoplay=1', false],
       ['studio.youtube.com/channel/test/videos/upload', false],
+      ['www.youtube.com/live_chat?v=test&embed_domain=holodex.net&dark_theme=1', false],
+      ['www.youtube.com/live_chat_replay?embed_domain=example.org&v=test', false],
+      ['www.youtube.com/live_chat?continuation=test&authuser=0', true],
+      ['www.youtube.com/live_chat_replay?v=test', true],
       ['www.youtube.com/live_chat?v=test', true],
       ['m.youtube.com/watch?v=test', true],
       ['youtube.com/shorts/test', true],

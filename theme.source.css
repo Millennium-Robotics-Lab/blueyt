@@ -22,7 +22,7 @@
 @var select ba-shorts "Shorts shelves" {"show:Show*":"show","hide:Hide":"hide"}
 ==/UserStyle== */
 
-@-moz-document regexp("https?://(www[.]|m[.])?youtube[.]com/(?!embed(/|[?#]|$)).*") {
+@-moz-document regexp("https?://(www[.]|m[.])?youtube[.]com/(?!embed(/|[?#]|$)|live_chat(_replay)?/?[?]([^#]*&)?embed_domain=).*") {
   /* Artwork credit: Blue Archive UI glyphs from the Blueicons catalog
      (https://millennium-robotics-lab.github.io/blueicons/) and design grammar
      referenced from Blue Archive © NEXON Games Co., Ltd. and respective rights holders.

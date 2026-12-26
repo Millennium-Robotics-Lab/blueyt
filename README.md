@@ -10,7 +10,7 @@ The desktop masthead uses the custom YouTube wordmark in both account variants. 
 
 Photo, thumbnail, avatar, and video player content are never filtered or inverted.
 The theme hides YouTube's ambient backdrop on watch pages and Shorts so it cannot cover the selected theme canvas.
-The theme leaves YouTube Studio and embedded players on sites such as Holodex unstyled.
+The theme skips YouTube Studio, embedded players, and chat frames with an `embed_domain` parameter.
 
 ## Install
 
